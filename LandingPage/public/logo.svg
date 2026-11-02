@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" fill="none">
+  <defs>
+    <!-- Emerald Core Gradient -->
+    <linearGradient id="logo-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Cyber Mint Highlight -->
+    <linearGradient id="logo-mint" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+
+    <!-- Wordmark Saathi Gradient -->
+    <linearGradient id="logo-text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <!-- Warm Gold Dot -->
+    <linearGradient id="logo-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <!-- Shadow -->
+    <filter id="logo-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#059669" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Emblem Icon (80x80) -->
+  <g transform="translate(5, 5)">
+    <!-- Squircle Container -->
+    <rect width="80" height="80" rx="22" fill="url(#logo-emerald)" filter="url(#logo-glow)" />
+    <rect x="2" y="2" width="76" height="76" rx="20" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" />
+
+    <!-- Left Spine -->
+    <path d="M21 19C21 17.3431 22.3431 16 24 16H34C35.6569 16 37 17.3431 37 19V61C37 62.6569 35.6569 64 34 64H24C22.3431 64 21 62.6569 21 61V19Z" fill="#ffffff" fill-opacity="0.96" />
+
+    <!-- Top Loop -->
+    <path d="M30 16H47C54.1797 16 60 21.0147 60 27.2C60 33.3853 54.1797 38.4 47 38.4H30V16Z" fill="#ffffff" fill-opacity="0.96" />
+    <path d="M38 23H46C49.3137 23 52 24.8778 52 27.2C52 29.5222 49.3137 31.4 46 31.4H38V23Z" fill="url(#logo-emerald)" />
+
+    <!-- Bottom Loop -->
+    <path d="M30 36.8H48C55.732 36.8 62 42.1726 62 48.8C62 55.4274 55.732 60.8 48 60.8H29C27.3431 60.8 26 59.4569 26 57.8V51.2C26 43.2471 32.4471 36.8 40.4 36.8" stroke="url(#logo-mint)" stroke-width="7.2" stroke-linecap="round" />
+
+    <!-- Rupee Crossbars -->
+    <path d="M19 29.6H42" stroke="#059669" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M19 36H39" stroke="#059669" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- Gold Spark -->
+    <circle cx="59" cy="18" r="4" fill="url(#logo-gold)" />
+    <circle cx="59" cy="18" r="5.6" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.6" />
+  </g>
+
+  <!-- Typography / Wordmark -->
+  <g transform="translate(100, 48)">
+    <!-- "Bill" in Deep Obsidian / Slate -->
+    <text font-family="'Jost', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="800" fill="#0F172A" letter-spacing="-0.5">Bill</text>
+    <!-- "Saathi" in Emerald Gradient -->
+    <text x="56" font-family="'Jost', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="800" fill="url(#logo-text-grad)" letter-spacing="-0.5">Saathi</text>
+    
+    <!-- Pro Badge -->
+    <g transform="translate(170, -22)">
+      <rect width="38" height="18" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1" stroke-opacity="0.3" />
+      <text x="19" y="13" font-family="'Jost', system-ui, sans-serif" font-size="10" font-weight="900" fill="#047857" text-anchor="middle" letter-spacing="0.5">PRO</text>
+    </g>
+
+    <!-- Subtitle -->
+    <text y="22" font-family="'Jost', system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748B" letter-spacing="0.8">SMART BILLING &amp; FINTECH OS</text>
+  </g>
+</svg>
+

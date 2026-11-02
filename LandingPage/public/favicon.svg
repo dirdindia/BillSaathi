@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <!-- Emerald Core Gradient -->
+    <linearGradient id="bs-favicon-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Cyber Mint Highlight -->
+    <linearGradient id="bs-favicon-mint" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+
+    <!-- Warm Gold Dot -->
+    <linearGradient id="bs-favicon-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle App Container -->
+  <rect width="100" height="100" rx="26" fill="url(#bs-favicon-emerald)" />
+  <rect x="2" y="2" width="96" height="96" rx="24" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2.5" />
+
+  <!-- Left Vertical Bill Spine -->
+  <path d="M26 24C26 21.7909 27.7909 20 30 20H42C44.2091 20 46 21.7909 46 24V76C46 78.2091 44.2091 80 42 80H30C27.7909 80 26 78.2091 26 76V24Z" fill="#ffffff" fill-opacity="0.96" />
+
+  <!-- Top Loop of the "B" (Digital Ledger & Invoice) -->
+  <path d="M38 20H58C66.8366 20 74 26.268 74 34C74 41.732 66.8366 48 58 48H38V20Z" fill="#ffffff" fill-opacity="0.96" />
+  <path d="M48 29H57C61.4183 29 65 31.2386 65 34C65 36.7614 61.4183 39 57 39H48V29Z" fill="url(#bs-favicon-emerald)" />
+
+  <!-- Bottom Loop of "B" & "S" Curve (Rupee ₹ + Handshake Loop) -->
+  <path d="M38 46H60C69.3888 46 77 52.7157 77 61C77 69.2843 69.3888 76 60 76H36C33.7909 76 32 74.2091 32 72V64C32 54.0589 40.0589 46 50 46" stroke="url(#bs-favicon-mint)" stroke-width="9" stroke-linecap="round" />
+
+  <!-- Rupee Symbol Crossbars -->
+  <path d="M24 37H52" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+  <path d="M24 45H48" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Golden Instant Settlement Spark Dot -->
+  <circle cx="73" cy="23" r="5" fill="url(#bs-favicon-gold)" />
+  <circle cx="73" cy="23" r="7" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.6" />
+</svg>
