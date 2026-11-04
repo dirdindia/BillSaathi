@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal.jsx";
 import CtaBanner from "../components/CtaBanner.jsx";
+import ShopRegisterForm from "../components/ShopRegisterForm.jsx";
 import {
   BRAND,
   TAGLINE,
@@ -260,7 +261,7 @@ export default function Home() {
               <Reveal delay={200}>
                 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Link
-                    to="/contact"
+                    to="/register"
                     className="btn-primary w-full sm:w-auto !px-8 !py-4 text-base font-bold shadow-xl shadow-brand-500/50 hover:shadow-brand-500/70 hover:scale-105 transition-all"
                   >
                     <Sparkles className="h-4 w-4 text-white" />
@@ -268,13 +269,13 @@ export default function Home() {
                     <ArrowRight className="h-5 w-5" />
                   </Link>
 
-                  <Link
-                    to="/contact"
+                  <a
+                    href="#register"
                     className="btn inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-slate-900/60 px-7 py-4 text-base font-semibold text-white backdrop-blur-md shadow-xl transition-all duration-300 hover:bg-slate-900/90 hover:border-white hover:scale-105"
                   >
-                    <Play className="h-4 w-4 text-emerald-400 fill-current" />
-                    <span>Book a Live Demo</span>
-                  </Link>
+                    <Store className="h-4 w-4 text-emerald-400" />
+                    <span>Register My Shop</span>
+                  </a>
                 </div>
               </Reveal>
 
@@ -857,6 +858,20 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          INSTANT SHOP REGISTRATION SECTION (MERCHANT ID & POS PASSWORD GENERATION)
+      ========================================================================= */}
+      <section id="register" className="section relative bg-gradient-to-b from-transparent via-emerald-950/10 to-transparent border-t border-slate-200/80 dark:border-white/10">
+        <div className="container-x max-w-4xl">
+          <Reveal>
+            <ShopRegisterForm
+              title="Register Your Shop & Get POS Credentials"
+              subtitle="Apni dukaan register karein aur turant User Panel (Counter POS) & Admin Dashboard ke login ID aur password prapt karein."
+            />
+          </Reveal>
         </div>
       </section>
 

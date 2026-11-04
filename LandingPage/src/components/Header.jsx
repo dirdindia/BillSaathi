@@ -23,9 +23,23 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [signInOpen, setSignInOpen] = useState(false);
-  const [loginModal, setLoginModal] = useState({ open: false, role: "admin" });
+  const [loginModal, setLoginModal] = useState({
+    open: false,
+    role: "user",
+    id: "",
+    password: "",
+  });
   const [loginSuccess, setLoginSuccess] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    function handleOpenLogin(e) {
+      const { role = "user", id = "", password = "" } = e.detail || {};
+      setLoginModal({ open: true, role, id, password });
+    }
+    window.addEventListener("open-login-modal", handleOpenLogin);
+    return () => window.removeEventListener("open-login-modal", handleOpenLogin);
+  }, []);
 
   useEffect(() => {
     function onScroll() {
@@ -120,26 +134,26 @@ export default function Header() {
 
               {/* Dropdown Menu */}
               {signInOpen && (
-                <div className="absolute right-0 top-full mt-1.5 w-64 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-2xl backdrop-blur-2xl dark:border-white/15 dark:bg-slate-900/95 animate-pop z-50">
+                <div className="absolute right-0 top-full mt-1.5 w-68 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-2xl backdrop-blur-2xl dark:border-white/15 dark:bg-slate-900/95 animate-pop z-50">
                   <button
                     onClick={() => {
                       setSignInOpen(false);
-                      setLoginModal({ open: true, role: "admin" });
+                      setLoginModal({ open: true, role: "user", id: "", password: "" });
                     }}
                     className="flex w-full items-start gap-3 rounded-xl p-2.5 text-left transition hover:bg-emerald-50 dark:hover:bg-emerald-950/40 group"
                   >
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform shrink-0 mt-0.5">
-                      <ShieldCheck className="h-5 w-5" />
+                      <Store className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-slate-900 dark:text-white">Admin Login</span>
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">Shop Owner Login</span>
                         <span className="rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                          HQ
+                          UserPanel
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-                        Store owner, CA & multi-branch master access
+                        Store billing, live inventory &amp; POS counter
                       </p>
                     </div>
                   </button>
@@ -147,22 +161,22 @@ export default function Header() {
                   <button
                     onClick={() => {
                       setSignInOpen(false);
-                      setLoginModal({ open: true, role: "user" });
+                      setLoginModal({ open: true, role: "admin", id: "", password: "" });
                     }}
-                    className="flex w-full items-start gap-3 rounded-xl p-2.5 text-left transition hover:bg-electric-50 dark:hover:bg-electric-950/40 group mt-1"
+                    className="flex w-full items-start gap-3 rounded-xl p-2.5 text-left transition hover:bg-slate-100 dark:hover:bg-slate-800/60 group mt-1"
                   >
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-electric-500/10 text-electric-600 dark:text-electric-400 group-hover:scale-110 transition-transform shrink-0 mt-0.5">
-                      <Users className="h-5 w-5" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 group-hover:scale-110 transition-transform shrink-0 mt-0.5">
+                      <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-slate-900 dark:text-white">User / Staff Login</span>
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">Super Admin</span>
                         <span className="rounded bg-slate-100 px-1 py-0.2 text-[9px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                          POS
+                          SaaS HQ
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-                        Cashier counter, billing & inventory clerk
+                        Platform founder &amp; subscriptions control
                       </p>
                     </div>
                   </button>
@@ -171,7 +185,7 @@ export default function Header() {
             </div>
 
             <Link
-              to="/contact"
+              to="/register"
               className="btn-primary !px-4 !py-2 text-xs sm:!px-5 sm:!py-2.5 sm:text-sm"
             >
               <span>Get Started</span>
@@ -204,7 +218,7 @@ export default function Header() {
                 </NavLink>
               ))}
 
-              {/* Mobile Sign In Portals (Admin & User) */}
+              {/* Mobile Sign In Portals */}
               <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 space-y-1">
                 <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-3">
                   Sign In Portals
@@ -212,28 +226,28 @@ export default function Header() {
                 <button
                   onClick={() => {
                     setOpen(false);
-                    setLoginModal({ open: true, role: "admin" });
+                    setLoginModal({ open: true, role: "user", id: "", password: "" });
                   }}
                   className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
-                  <ShieldCheck className="h-4 w-4 text-emerald-500" />
-                  <span>Admin Login (Owner / CA)</span>
+                  <Store className="h-4 w-4 text-emerald-500" />
+                  <span>Shop Owner Login (UserPanel)</span>
                 </button>
                 <button
                   onClick={() => {
                     setOpen(false);
-                    setLoginModal({ open: true, role: "user" });
+                    setLoginModal({ open: true, role: "admin", id: "", password: "" });
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
-                  <Users className="h-4 w-4 text-electric-500" />
-                  <span>User / Staff Login (Counter POS)</span>
+                  <ShieldCheck className="h-4 w-4 text-slate-400" />
+                  <span>Super Admin Login (AdminPanel)</span>
                 </button>
               </div>
 
               <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/10 flex flex-col gap-2">
                 <Link
-                  to="/contact"
+                  to="/register"
                   onClick={() => setOpen(false)}
                   className="btn-primary w-full justify-center"
                 >
@@ -281,18 +295,6 @@ export default function Header() {
             {/* Portal Switcher Tabs */}
             <div className="inline-flex w-full items-center rounded-2xl bg-slate-100 p-1 dark:bg-slate-800/80">
               <button
-                onClick={() => setLoginModal({ ...loginModal, role: "admin" })}
-                className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
-                  loginModal.role === "admin"
-                    ? "bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
-                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400"
-                }`}
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                <span>Admin Login</span>
-              </button>
-
-              <button
                 onClick={() => setLoginModal({ ...loginModal, role: "user" })}
                 className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
                   loginModal.role === "user"
@@ -300,27 +302,39 @@ export default function Header() {
                     : "text-slate-500 hover:text-slate-900 dark:text-slate-400"
                 }`}
               >
-                <Users className="h-3.5 w-3.5 text-electric-500" />
-                <span>User / Staff Login</span>
+                <Store className="h-3.5 w-3.5 text-emerald-500" />
+                <span>Shop Owner (UserPanel)</span>
+              </button>
+
+              <button
+                onClick={() => setLoginModal({ ...loginModal, role: "admin" })}
+                className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
+                  loginModal.role === "admin"
+                    ? "bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
+                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400"
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-slate-500" />
+                <span>Super Admin (AdminPanel)</span>
               </button>
             </div>
 
             {/* Role Header */}
             <div className="mt-6 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
-                {loginModal.role === "admin" ? (
-                  <ShieldCheck className="h-6 w-6" />
+                {loginModal.role === "user" ? (
+                  <Store className="h-6 w-6 text-emerald-500" />
                 ) : (
-                  <Store className="h-6 w-6 text-electric-500" />
+                  <ShieldCheck className="h-6 w-6 text-brand-600 dark:text-brand-400" />
                 )}
               </div>
               <h3 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
-                {loginModal.role === "admin" ? "Business Admin Portal" : "Staff POS Terminal"}
+                {loginModal.role === "user" ? "Shop Owner Login (UserPanel)" : "Super Admin Panel (SaaS HQ)"}
               </h3>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                {loginModal.role === "admin"
-                  ? "Access financial ledgers, GST filings, inventory & branch controls."
-                  : "Enter counter PIN or staff mobile number to initiate billing."}
+                {loginModal.role === "user"
+                  ? "Apna registered mobile number aur password daalkar store dashboard & POS billing access karein."
+                  : "SaaS platform master access for managing all registered shops, subscriptions & revenue."}
               </p>
             </div>
 
@@ -328,31 +342,36 @@ export default function Header() {
             <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  {loginModal.role === "admin" ? "GSTIN / Registered Mobile" : "Staff Mobile / Employee ID"}
+                  {loginModal.role === "user" ? "Shop Registered Mobile / POS ID" : "Super Admin Master Email / ID"}
                 </label>
                 <input
+                  key={`${loginModal.role}-${loginModal.id}`}
                   required
-                  defaultValue={loginModal.role === "admin" ? "22AABCU9603R1ZM" : "STAFF-POS-04"}
+                  defaultValue={
+                    loginModal.id ||
+                    (loginModal.role === "user" ? "9876543210" : "superadmin@billsaathi.com")
+                  }
                   className="input !text-xs !py-2.5"
-                  placeholder={loginModal.role === "admin" ? "Enter GSTIN or Mobile" : "Enter staff ID"}
+                  placeholder={loginModal.role === "user" ? "Enter 10-digit mobile number" : "Enter super admin email"}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    {loginModal.role === "admin" ? "Master Password" : "4-Digit POS Counter PIN"}
+                    {loginModal.role === "user" ? "Shop Account Password" : "Master Admin Password"}
                   </label>
                   <a href="#forgot" className="text-[11px] text-brand-600 dark:text-brand-400 hover:underline">
                     Forgot?
                   </a>
                 </div>
                 <input
+                  key={`pwd-${loginModal.role}-${loginModal.password}`}
                   required
                   type="password"
-                  defaultValue="••••••••"
+                  defaultValue={loginModal.password || "••••••••"}
                   className="input !text-xs !py-2.5"
-                  placeholder={loginModal.role === "admin" ? "Enter password" : "Enter 4-digit PIN"}
+                  placeholder="Enter password"
                 />
               </div>
 
@@ -362,7 +381,7 @@ export default function Header() {
               >
                 <KeyRound className="h-4 w-4" />
                 <span>
-                  {loginModal.role === "admin" ? "Sign In to Admin Dashboard" : "Open Counter POS Terminal"}
+                  {loginModal.role === "user" ? "Sign In to User Panel" : "Sign In to Super Admin HQ"}
                 </span>
               </button>
 
@@ -378,11 +397,11 @@ export default function Header() {
             <div className="mt-6 border-t border-slate-100 pt-4 dark:border-white/10 text-center text-xs text-slate-500 dark:text-slate-400">
               <span>New to BillSaathi? </span>
               <Link
-                to="/contact"
-                onClick={() => setLoginModal({ open: false, role: "admin" })}
+                to="/register"
+                onClick={() => setLoginModal({ open: false, role: "admin", id: "", password: "" })}
                 className="font-bold text-brand-600 hover:underline dark:text-brand-400"
               >
-                Start 14-day free trial
+                Register Shop &amp; Get Passwords
               </Link>
             </div>
           </div>

@@ -72,6 +72,7 @@ export default function Footer() {
                 Platform
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                <li><Link to="/register" className="font-bold text-brand-600 dark:text-brand-400 hover:underline">Register Shop (Free)</Link></li>
                 <li><Link to="/features" className="hover:text-brand-600 dark:hover:text-electric-400 transition">GST Invoicing</Link></li>
                 <li><Link to="/features" className="hover:text-brand-600 dark:hover:text-electric-400 transition">E-Way Bills</Link></li>
                 <li><Link to="/features" className="hover:text-brand-600 dark:hover:text-electric-400 transition">Inventory & Barcode</Link></li>
@@ -99,6 +100,7 @@ export default function Footer() {
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
                 <li><Link to="/about" className="hover:text-brand-600 dark:hover:text-electric-400 transition">About Us</Link></li>
+                <li><Link to="/marketing" className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5"><span>Marketing Pamphlet</span><span className="text-[9px] bg-emerald-500/10 text-emerald-600 px-1 py-0.2 rounded font-bold">PDF</span></Link></li>
                 <li><Link to="/pricing" className="hover:text-brand-600 dark:hover:text-electric-400 transition">Pricing Plans</Link></li>
                 <li><Link to="/contact" className="hover:text-brand-600 dark:hover:text-electric-400 transition">Book a Demo</Link></li>
                 <li><Link to="/contact" className="hover:text-brand-600 dark:hover:text-electric-400 transition">Contact & Help</Link></li>

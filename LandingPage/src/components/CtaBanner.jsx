@@ -31,7 +31,7 @@ export default function CtaBanner() {
               {/* Action buttons */}
               <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
                 <Link
-                  to="/contact"
+                  to="/register"
                   className="btn inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-slate-900 shadow-xl transition-all duration-300 hover:bg-slate-100 hover:scale-[1.02]"
                 >
                   <span>Get Started Free</span>
