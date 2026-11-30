@@ -54,6 +54,10 @@ export const getProducts = async (req, res, next) => {
         { barcode: regex },
         { hsn: regex },
         { category: regex },
+        { brand: regex },
+        { batchNumber: regex },
+        { imeiSerial: regex },
+        { modelNumber: regex },
       ];
     }
 
@@ -134,6 +138,28 @@ export const createProduct = async (req, res, next) => {
       stock,
       unit,
       minStockAlert,
+      brand,
+      batchNumber,
+      expiryDate,
+      composition,
+      imeiSerial,
+      modelNumber,
+      warrantyMonths,
+      size,
+      color,
+      dimensions,
+      hasSecondaryUnit,
+      secondaryUnit,
+      unitsPerSecondary,
+      secondaryPrice,
+      secondaryWholesalePrice,
+      packSize,
+      wholesalePrice,
+      minWholesaleQty,
+      wholesaleUnit,
+      discountType,
+      discountValue,
+      freeItemOffer,
     } = req.body;
 
     if (!name || !name.trim()) {
@@ -178,6 +204,28 @@ export const createProduct = async (req, res, next) => {
       stock: Number(stock) || 0,
       unit: unit ? unit.trim() : "Piece",
       minStockAlert: Number(minStockAlert) || 10,
+      brand: brand ? brand.trim() : "",
+      batchNumber: batchNumber ? batchNumber.trim() : "",
+      expiryDate: expiryDate ? expiryDate.trim() : "",
+      composition: composition ? composition.trim() : "",
+      imeiSerial: imeiSerial ? imeiSerial.trim() : "",
+      modelNumber: modelNumber ? modelNumber.trim() : "",
+      warrantyMonths: Number(warrantyMonths) || 0,
+      size: size ? size.trim() : "",
+      color: color ? color.trim() : "",
+      dimensions: dimensions ? dimensions.trim() : "",
+      hasSecondaryUnit: Boolean(hasSecondaryUnit),
+      secondaryUnit: secondaryUnit ? secondaryUnit.trim() : "Strip",
+      unitsPerSecondary: Number(unitsPerSecondary) || 1,
+      secondaryPrice: Number(secondaryPrice) || 0,
+      secondaryWholesalePrice: Number(secondaryWholesalePrice) || 0,
+      packSize: Number(packSize) || 1,
+      wholesalePrice: Number(wholesalePrice) || 0,
+      minWholesaleQty: Number(minWholesaleQty) || 1,
+      wholesaleUnit: wholesaleUnit ? wholesaleUnit.trim() : "Box",
+      discountType: discountType || "none",
+      discountValue: Number(discountValue) || 0,
+      freeItemOffer: freeItemOffer ? freeItemOffer.trim() : "",
     });
 
     res.status(201).json({
@@ -220,6 +268,28 @@ export const updateProduct = async (req, res, next) => {
       stock,
       unit,
       minStockAlert,
+      brand,
+      batchNumber,
+      expiryDate,
+      composition,
+      imeiSerial,
+      modelNumber,
+      warrantyMonths,
+      size,
+      color,
+      dimensions,
+      hasSecondaryUnit,
+      secondaryUnit,
+      unitsPerSecondary,
+      secondaryPrice,
+      secondaryWholesalePrice,
+      packSize,
+      wholesalePrice,
+      minWholesaleQty,
+      wholesaleUnit,
+      discountType,
+      discountValue,
+      freeItemOffer,
     } = req.body;
 
     // Check if new barcode conflicts with another product in this shop
@@ -249,6 +319,28 @@ export const updateProduct = async (req, res, next) => {
     if (stock !== undefined) product.stock = Number(stock);
     if (unit !== undefined) product.unit = unit.trim();
     if (minStockAlert !== undefined) product.minStockAlert = Number(minStockAlert);
+    if (brand !== undefined) product.brand = brand.trim();
+    if (batchNumber !== undefined) product.batchNumber = batchNumber.trim();
+    if (expiryDate !== undefined) product.expiryDate = expiryDate.trim();
+    if (composition !== undefined) product.composition = composition.trim();
+    if (imeiSerial !== undefined) product.imeiSerial = imeiSerial.trim();
+    if (modelNumber !== undefined) product.modelNumber = modelNumber.trim();
+    if (warrantyMonths !== undefined) product.warrantyMonths = Number(warrantyMonths) || 0;
+    if (size !== undefined) product.size = size.trim();
+    if (color !== undefined) product.color = color.trim();
+    if (dimensions !== undefined) product.dimensions = dimensions.trim();
+    if (hasSecondaryUnit !== undefined) product.hasSecondaryUnit = Boolean(hasSecondaryUnit);
+    if (secondaryUnit !== undefined) product.secondaryUnit = secondaryUnit ? secondaryUnit.trim() : "Strip";
+    if (unitsPerSecondary !== undefined) product.unitsPerSecondary = Number(unitsPerSecondary) || 1;
+    if (secondaryPrice !== undefined) product.secondaryPrice = Number(secondaryPrice) || 0;
+    if (secondaryWholesalePrice !== undefined) product.secondaryWholesalePrice = Number(secondaryWholesalePrice) || 0;
+    if (packSize !== undefined) product.packSize = Number(packSize) || 1;
+    if (wholesalePrice !== undefined) product.wholesalePrice = Number(wholesalePrice) || 0;
+    if (minWholesaleQty !== undefined) product.minWholesaleQty = Number(minWholesaleQty) || 1;
+    if (wholesaleUnit !== undefined) product.wholesaleUnit = wholesaleUnit ? wholesaleUnit.trim() : "Box";
+    if (discountType !== undefined) product.discountType = discountType;
+    if (discountValue !== undefined) product.discountValue = Number(discountValue) || 0;
+    if (freeItemOffer !== undefined) product.freeItemOffer = freeItemOffer.trim();
 
     await product.save();
 
@@ -298,7 +390,16 @@ export const updateStock = async (req, res, next) => {
   try {
     const shopId = req.user.shop;
     const { id } = req.params;
-    const { delta, newStock } = req.body;
+    const {
+      delta,
+      newStock,
+      costPrice,
+      price,
+      secondaryPrice,
+      wholesalePrice,
+      batchNumber,
+      expiryDate,
+    } = req.body;
 
     const product = await Product.findOne({ _id: id, shop: shopId });
     if (!product) {
@@ -314,12 +415,33 @@ export const updateStock = async (req, res, next) => {
       product.stock = Math.max(0, product.stock + Number(delta));
     }
 
+    // Optional updates along with new stock shipment
+    if (costPrice !== undefined && costPrice !== "" && Number(costPrice) >= 0) {
+      product.costPrice = Number(costPrice);
+    }
+    if (price !== undefined && price !== "" && Number(price) >= 0) {
+      product.price = Number(price);
+    }
+    if (secondaryPrice !== undefined && secondaryPrice !== "" && Number(secondaryPrice) >= 0) {
+      product.secondaryPrice = Number(secondaryPrice);
+    }
+    if (wholesalePrice !== undefined && wholesalePrice !== "" && Number(wholesalePrice) >= 0) {
+      product.wholesalePrice = Number(wholesalePrice);
+    }
+    if (batchNumber && String(batchNumber).trim()) {
+      product.batchNumber = String(batchNumber).trim();
+    }
+    if (expiryDate && String(expiryDate).trim()) {
+      product.expiryDate = String(expiryDate).trim();
+    }
+
     await product.save();
 
     res.status(200).json({
       success: true,
       message: `Stock updated for "${product.name}" (${product.stock} ${product.unit})`,
       stock: product.stock,
+      product,
     });
   } catch (error) {
     next(error);
@@ -436,6 +558,12 @@ export const bulkUpsertProducts = async (req, res, next) => {
         if (category && category !== "General") existing.category = category;
         if (hsn) existing.hsn = hsn;
         if (p.invoiceUrl) existing.invoiceUrl = p.invoiceUrl;
+        if (p.brand) existing.brand = String(p.brand).trim();
+        if (p.batchNumber) existing.batchNumber = String(p.batchNumber).trim();
+        if (p.expiryDate) existing.expiryDate = String(p.expiryDate).trim();
+        if (p.imeiSerial) existing.imeiSerial = String(p.imeiSerial).trim();
+        if (p.size) existing.size = String(p.size).trim();
+        if (p.color) existing.color = String(p.color).trim();
         await existing.save();
         updatedCount++;
       } else {
@@ -452,6 +580,14 @@ export const bulkUpsertProducts = async (req, res, next) => {
           gstRate,
           stock,
           unit,
+          brand: String(p.brand || "").trim(),
+          batchNumber: String(p.batchNumber || "").trim(),
+          expiryDate: String(p.expiryDate || "").trim(),
+          imeiSerial: String(p.imeiSerial || "").trim(),
+          size: String(p.size || "").trim(),
+          color: String(p.color || "").trim(),
+          dimensions: String(p.dimensions || "").trim(),
+          packSize: Number(p.packSize) || 1,
           invoiceUrl: p.invoiceUrl || "",
           minStockAlert: Number(p.minStockAlert) || 5,
           isActive: true,

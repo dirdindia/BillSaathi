@@ -23,6 +23,10 @@ import {
   Tag,
   Check,
   AlertCircle,
+  Scale,
+  Boxes,
+  Plus,
+  Trash2,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useAlert } from "../context/AlertContext";
@@ -96,6 +100,28 @@ export const Settings = () => {
   const [form, setForm] = useState({ ...shopSettings });
   const [saving, setSaving] = useState(false);
   const [previewFormat, setPreviewFormat] = useState(shopSettings.defaultPrinterType || "thermal");
+  const [newUnitInput, setNewUnitInput] = useState("");
+
+  const handleAddCustomUnit = (e) => {
+    if (e) e.preventDefault();
+    const clean = newUnitInput.trim();
+    if (!clean) return;
+    const existing = form.customUnits || [];
+    if (existing.some((u) => u.toLowerCase() === clean.toLowerCase())) {
+      alert.warning(`Unit "${clean}" already exists!`);
+      return;
+    }
+    const updatedUnits = [...existing, clean];
+    setForm((prev) => ({ ...prev, customUnits: updatedUnits }));
+    setNewUnitInput("");
+    alert.success(`Added "${clean}" to your custom units! Click "Save All Settings" below to persist.`);
+  };
+
+  const handleRemoveCustomUnit = (unitToRemove) => {
+    const existing = form.customUnits || [];
+    const updatedUnits = existing.filter((u) => u !== unitToRemove);
+    setForm((prev) => ({ ...prev, customUnits: updatedUnits }));
+  };
 
   // Keep form in sync when shopSettings updates from API
   useEffect(() => {
@@ -275,6 +301,19 @@ export const Settings = () => {
         >
           <Sliders size={15} />
           <span>5. POS Billing Defaults</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("units")}
+          className={`px-4 py-2.5 text-xs font-bold rounded-2xl flex items-center gap-2 transition shrink-0 ${
+            activeTab === "units"
+              ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/25"
+              : "bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+          }`}
+        >
+          <Scale size={15} />
+          <span>6. Units Lookup (इकाइयाँ)</span>
         </button>
       </div>
 
@@ -1532,7 +1571,114 @@ export const Settings = () => {
                     Allow cashiers to enter manual bill discounts
                   </span>
                 </label>
+
+                {/* Wholesale Billing Mode Master Toggle */}
+                <div className="p-3.5 rounded-2xl border border-purple-200 dark:border-purple-800/40 bg-purple-50/70 dark:bg-purple-950/20 space-y-1.5 mt-2">
+                  <label className="flex items-center gap-2.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="enableWholesale"
+                      checked={form.enableWholesale ?? (form.category?.toLowerCase().includes("wholesale") ?? false)}
+                      onChange={handleChange}
+                      className="rounded text-purple-600 focus:ring-purple-500 w-4 h-4"
+                    />
+                    <span className="text-purple-950 dark:text-purple-200 font-bold text-xs flex items-center gap-1.5">
+                      <Boxes size={15} className="text-purple-600 dark:text-purple-400" />
+                      <span>Enable Wholesale & Bulk Billing Mode (थोक बिलिंग मोड चालू करें)</span>
+                    </span>
+                  </label>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-6 leading-relaxed">
+                    अगर आप थोक माल (पेटी, बोरी, कार्टन) भी बेचते हैं, तो इसे चालू करें। इसे बंद रखने पर POS बिलिंग काउंटर बिल्कुल सादा खुदरा (Retail Only) रहेगा।
+                  </p>
+                </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* ========================================================================= */}
+        {/* TAB 6: Units of Measurement Lookup (इकाई प्रबंधन) */}
+        {/* ========================================================================= */}
+        {activeTab === "units" && (
+          <div className="bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 shadow-sm space-y-6 animate-fadeIn">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
+              <div className="flex items-center gap-2">
+                <Scale size={18} className="text-emerald-500" />
+                <h2 className="font-bold text-sm text-slate-900 dark:text-white">
+                  Units of Measurement Lookup (दुकान की माप इकाइयाँ)
+                </h2>
+              </div>
+              <span className="text-[11px] text-slate-400">Manage standard & custom units across your inventory</span>
+            </div>
+
+            {/* Quick Add Custom Unit Form */}
+            <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/40 space-y-3">
+              <div>
+                <h3 className="font-bold text-xs text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
+                  <Plus size={15} className="text-emerald-600 dark:text-emerald-400" />
+                  <span>Add New Custom Unit (नयी इकाई जोड़ें)</span>
+                </h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  अगर आपकी दुकान में कोई खास इकाई इस्तेमाल होती है (जैसे थान, कट्टा, गट्ठा, कैरेट, लड़ी), तो यहाँ जोड़ें।
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={newUnitInput}
+                  onChange={(e) => setNewUnitInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleAddCustomUnit();
+                    }
+                  }}
+                  placeholder="e.g. थान (Thaan), कट्टा (Katta), कैरेट (Carat), लड़ी (Ladi)"
+                  className="input flex-1 font-semibold text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={handleAddCustomUnit}
+                  className="btn-primary py-2 px-5 text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20"
+                >
+                  <Plus size={14} />
+                  <span>+ Add Custom Unit</span>
+                </button>
+              </div>
+
+              {/* List of Custom Units Added by Store */}
+              {Array.isArray(form.customUnits) && form.customUnits.length > 0 ? (
+                <div className="pt-2 border-t border-emerald-200/50 dark:border-emerald-800/30">
+                  <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block mb-2">
+                    Your Store Custom Units ({form.customUnits.length}):
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {form.customUnits.map((u) => (
+                      <span
+                        key={u}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-obsidian-900 border border-emerald-300 dark:border-emerald-700/60 text-slate-800 dark:text-slate-200 font-bold text-xs shadow-xs"
+                      >
+                        <span>{u}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveCustomUnit(u)}
+                          className="text-slate-400 hover:text-rose-500 transition p-0.5 rounded"
+                          title={`Remove ${u}`}
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="p-4 rounded-xl border border-dashed border-slate-200 dark:border-white/10 text-center">
+                  <p className="text-xs text-slate-400">
+                    अभी कोई कस्टम इकाई नहीं जोड़ी गई है (तालिका खाली है)। यदि आपकी दुकान में कोई विशेष इकाई चलती है, तो ऊपर लिखकर जोड़ें।
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         )}

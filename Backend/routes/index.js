@@ -5,6 +5,9 @@ import billRoutes from "./bill.routes.js";
 import shopRoutes from "./shop.routes.js";
 import inventoryRoutes from "./inventory.routes.js";
 import staffRoutes from "./staff.routes.js";
+import offerRoutes from "./offer.routes.js";
+import customerRoutes from "./customer.routes.js";
+import loanRoutes from "./loan.routes.js";
 
 const router = Router();
 
@@ -33,6 +36,9 @@ router.use("/bills", billRoutes);
 router.use("/shops", shopRoutes);
 router.use("/inventory", inventoryRoutes);
 router.use("/staff", staffRoutes);
+router.use("/offers", offerRoutes);
+router.use("/customers", customerRoutes);
+router.use("/loans", loanRoutes);
 
 export default router;
 

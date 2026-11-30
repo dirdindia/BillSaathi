@@ -105,6 +105,8 @@ export const updateShopSettings = async (req, res, next) => {
       "maxCashierDiscount",
       "roundOffTotal",
       "lowStockThreshold",
+      "enableWholesale",
+      "customUnits",
     ];
 
     const updateData = {};

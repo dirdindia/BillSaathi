@@ -67,6 +67,122 @@ const productSchema = new mongoose.Schema(
       default: "Piece",
       trim: true,
     },
+    // Category-Specific / Industry Adaptive Attributes
+    brand: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    // 1. Pharmacy / Medical / FMCG
+    batchNumber: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    expiryDate: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    composition: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    // 2. Electronics / Mobile
+    imeiSerial: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    modelNumber: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    warrantyMonths: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    // 3. Apparel / Garments / Footwear
+    size: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    color: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    // 4. Hardware / Building / Sanitary
+    dimensions: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    // 5. Wholesale / Distribution & Multi-Tier Packaging
+    hasSecondaryUnit: {
+      type: Boolean,
+      default: false,
+    },
+    secondaryUnit: {
+      type: String,
+      default: "Strip",
+      trim: true,
+    },
+    unitsPerSecondary: {
+      type: Number,
+      default: 1,
+      min: 1,
+    },
+    secondaryPrice: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    secondaryWholesalePrice: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    packSize: {
+      type: Number,
+      default: 1,
+      min: 1,
+    },
+    wholesalePrice: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    minWholesaleQty: {
+      type: Number,
+      default: 1,
+      min: 1,
+    },
+    wholesaleUnit: {
+      type: String,
+      default: "Box",
+      trim: true,
+    },
+    // Product Offer & Promotion (Optional)
+    discountType: {
+      type: String,
+      enum: ["none", "percentage", "flat"],
+      default: "none",
+    },
+    discountValue: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    freeItemOffer: {
+      type: String,
+      trim: true,
+      default: "", // e.g. "Buy 1 Get 1 Free", "Free 1x Glass Bowl", "Free Spoon"
+    },
     invoiceUrl: {
       type: String,
       trim: true,

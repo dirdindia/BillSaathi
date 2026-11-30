@@ -15,8 +15,19 @@ import {
 } from "lucide-react";
 import api from "../api";
 import { useAlert } from "../context/AlertContext";
+import { useAuth } from "../context/AuthContext";
 
 const CATEGORY_OPTIONS = [
+  "Hardware & Fasteners",
+  "Building Materials & Cement",
+  "Pipes & Plumbing Fittings",
+  "Sanitaryware & Bath Fittings",
+  "Paints, Primer & Chemicals",
+  "Electricals, Wires & Switches",
+  "Tools & Power Equipment",
+  "Plywood, Timber & Laminates",
+  "Tiles, Granite & Marble",
+  "Steel, TMT & Metal",
   "Grocery & Staples",
   "Snacks & Biscuits",
   "Edible Oils & Ghee",
@@ -24,34 +35,53 @@ const CATEGORY_OPTIONS = [
   "Beverages",
   "Personal Care",
   "Household Care",
-  "Smartphones",
-  "Chargers",
-  "Cables",
-  "Power Banks",
-  "Mobile Accessories",
-  "Hardware & Electricals",
+  "Smartphones & Mobile Devices",
+  "Mobile Accessories & Chargers",
+  "Computers & IT",
+  "Men's Clothing & Garments",
+  "Women's Wear & Ethnic",
+  "Footwear & Shoes",
+  "Tablets, Capsules & Syrups",
   "General",
+  "Other",
 ];
 
 const UNIT_OPTIONS = [
   "Piece",
-  "Packet",
-  "Pouch",
-  "Box",
+  "Quintal",
+  "Metric Ton",
+  "Bag",
+  "Bundle",
+  "Coil",
+  "Roll",
+  "Length",
+  "Sheet",
+  "Square Feet",
+  "Cubic Feet",
+  "Brass",
   "Kg",
   "Gram",
   "Litre",
   "ML",
+  "Meter",
+  "Feet",
+  "Packet",
+  "Pouch",
+  "Box",
+  "Carton",
   "Bottle",
-  "Bag",
   "Can",
   "Strip",
+  "Set",
+  "Pair",
+  "Dozen",
 ];
 
 const GST_OPTIONS = [0, 5, 12, 18, 28];
 
 export const ExcelInventoryModal = ({ isOpen, onClose, onImportSuccess }) => {
   const { alert } = useAlert();
+  const { shopSettings } = useAuth();
 
   // Modal Step: 'upload' | 'review'
   const [step, setStep] = useState("upload");
@@ -203,7 +233,7 @@ export const ExcelInventoryModal = ({ isOpen, onClose, onImportSuccess }) => {
       costPrice: 0,
       price: 0,
       mrp: 0,
-      gstRate: 0,
+      gstRate: shopSettings?.defaultGstRate ?? 18,
       stock: 10,
       unit: "Piece",
       minStockAlert: 5,

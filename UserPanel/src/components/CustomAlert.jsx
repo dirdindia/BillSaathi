@@ -161,7 +161,7 @@ export default function CustomAlert({
             <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
               {confirmState.title || "Confirm Action"}
             </h3>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mx-auto">
+            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mx-auto whitespace-pre-line">
               {confirmState.message || "Are you sure you want to proceed?"}
             </p>
 

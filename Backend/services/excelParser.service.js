@@ -130,6 +130,14 @@ export function parseExcelWorkbook(filePathOrBuffer) {
       Number(findValue(row, ["minstockalert", "minstock", "lowstock", "reorderlevel", "alertlevel"], 5)) || 5
     );
 
+    // Map Category-Specific Attributes (Batch, Expiry, Brand, IMEI, Size, Color)
+    const brand = String(findValue(row, ["brand", "manufacturer", "mfg", "company", "make"], "")).trim();
+    const batchNumber = String(findValue(row, ["batch", "batchnumber", "batchno", "lot", "lotno"], "")).trim();
+    const expiryDate = String(findValue(row, ["expiry", "expdate", "expirydate", "exp"], "")).trim();
+    const imeiSerial = String(findValue(row, ["imei", "serial", "serialno", "serialnumber"], "")).trim();
+    const size = String(findValue(row, ["size", "tagsize"], "")).trim();
+    const color = String(findValue(row, ["color", "colour", "shade"], "")).trim();
+
     products.push({
       id: `excel-${Date.now()}-${idx}`,
       name: String(name).trim(),
@@ -143,6 +151,12 @@ export function parseExcelWorkbook(filePathOrBuffer) {
       stock,
       unit,
       minStockAlert,
+      brand,
+      batchNumber,
+      expiryDate,
+      imeiSerial,
+      size,
+      color,
       isActive: true,
     });
   }

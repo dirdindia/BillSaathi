@@ -99,7 +99,7 @@ const shopSchema = new mongoose.Schema(
     taxType: {
       type: String,
       enum: ["exclusive", "inclusive"],
-      default: "exclusive",
+      default: "inclusive",
     },
     showHsn: {
       type: Boolean,
@@ -282,6 +282,14 @@ const shopSchema = new mongoose.Schema(
     lowStockThreshold: {
       type: Number,
       default: 5,
+    },
+    enableWholesale: {
+      type: Boolean,
+      default: false,
+    },
+    customUnits: {
+      type: [String],
+      default: [],
     },
 
     // 6. AI & Smart OCR Integrations

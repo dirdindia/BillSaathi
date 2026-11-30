@@ -24,7 +24,7 @@ export const DEFAULT_SHOP_SETTINGS = {
   gstin: "",
   pan: "",
   defaultGstRate: 18,
-  taxType: "exclusive", // exclusive, inclusive
+  taxType: "inclusive", // exclusive, inclusive
   showHsn: true,
   fssaiNumber: "",
   drugLicenseNumber: "",
@@ -69,6 +69,8 @@ export const DEFAULT_SHOP_SETTINGS = {
   maxCashierDiscount: 10,
   roundOffTotal: true,
   lowStockThreshold: 5,
+  enableWholesale: false,
+  customUnits: [],
 };
 
 export const AuthProvider = ({ children }) => {

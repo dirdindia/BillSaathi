@@ -70,39 +70,113 @@
   width: 100%;
 }
 
+/* ========================================================================= */
+/* PREMIUM PRINT STYLES - A4 INVOICE & THERMAL POS (80mm & 58mm)             */
+/* ========================================================================= */
 @media print {
+  @page {
+    size: auto;
+    margin: 1mm;
+  }
+
+  /* Force background colors, gradients and borders to print accurately */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Clean print environment */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-font-smoothing: antialiased;
+    font-size: 11px;
+    width: 100% !important;
+  }
+
+  /* Hide everything on the page */
   body * {
     visibility: hidden;
   }
-  .print-receipt, .print-receipt * {
+
+  /* Show only the targeted receipt element or printable ledger and its descendants */
+  #printable-receipt,
+  #printable-receipt *,
+  #printable-ledger,
+  #printable-ledger * {
     visibility: visible;
   }
-  .print-receipt.thermal-80mm {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 80mm;
-    margin: 0;
-    padding: 2mm;
-  }
-  .print-receipt.thermal-58mm {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 58mm;
-    margin: 0;
-    padding: 1.5mm;
-  }
-  .print-receipt.a4-invoice {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    max-width: 210mm;
-    margin: 0;
-    padding: 8mm;
+
+  /* Position printable receipt / ledger at the top of printed page */
+  #printable-receipt,
+  #printable-ledger {
+    position: absolute !important;
+    top: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
     box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* 80mm Thermal Print Dimensions */
+  #printable-receipt.thermal-80mm,
+  #printable-ledger.thermal-80mm {
+    left: 0 !important;
+    right: auto !important;
+    width: 76mm !important;
+    max-width: 76mm !important;
+    margin: 0 !important;
+    padding: 1.5mm 2.5mm !important;
     border: none !important;
+  }
+
+  /* 58mm Thermal Print Dimensions */
+  #printable-receipt.thermal-58mm,
+  #printable-ledger.thermal-58mm {
+    left: 0 !important;
+    right: auto !important;
+    width: 54mm !important;
+    max-width: 54mm !important;
+    margin: 0 !important;
+    padding: 1mm 1.5mm !important;
+    border: none !important;
+  }
+
+  /* A4 Tax Invoice & A4 Ledger Statement Print Dimensions */
+  #printable-receipt.a4-invoice,
+  #printable-ledger.a4-ledger {
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+    max-width: 208mm !important;
+    padding: 2mm 3mm !important;
+    border: 1px solid #cbd5e1 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Avoid awkward page cuts inside rows or signature blocks */
+  tr, .print-avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Hide UI elements explicitly in print */
+  .no-print,
+  button,
+  .print-hide {
+    display: none !important;
+    visibility: hidden !important;
   }
 }
 

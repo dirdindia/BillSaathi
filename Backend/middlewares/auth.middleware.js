@@ -32,6 +32,17 @@ export const protect = async (req, res, next) => {
         });
       }
 
+      // Attach tenant shopId for convenient cross-controller usage
+      req.shopId = req.user.shop || null;
+      if (!req.shopId) {
+        const Shop = (await import("../models/Shop.js")).default;
+        const shop = await Shop.findOne({ owner: req.user._id });
+        if (shop) {
+          req.shopId = shop._id;
+          req.user.shop = shop._id;
+        }
+      }
+
       next();
     } catch (error) {
       return res.status(401).json({
