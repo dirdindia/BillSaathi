@@ -4,7 +4,7 @@ import axios from "axios";
  * 1. Base URL Management (Auto Switch Local / Live or via URL params)
  */
 const LOCAL_URL = "http://localhost:5000/api";
-const LIVE_URL ="https://billsaathi-7j3y.onrender.com/api";
+const LIVE_URL = "https://billsaathi-7j3y.onrender.com/api";
 
 export const getBaseURL = () => {
   if (typeof window === "undefined") return LOCAL_URL;
@@ -53,7 +53,7 @@ const notifyLoadingState = (isLoading) => {
     window.dispatchEvent(
       new CustomEvent("billsaathi:global-loading", {
         detail: { isLoading, activeRequests: activeRequestsCount },
-      })
+      }),
     );
   }
 };
@@ -102,7 +102,7 @@ api.interceptors.request.use(
       notifyLoadingState(false);
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 /**
@@ -125,9 +125,13 @@ api.interceptors.response.use(
 
     // Handle 401 Unauthorized (Expired / Invalid Token)
     if (error.response && error.response.status === 401) {
-      const isLoginUrl = error.config?.url?.includes("/auth/login") || error.config?.url?.includes("/auth/staff-login");
+      const isLoginUrl =
+        error.config?.url?.includes("/auth/login") ||
+        error.config?.url?.includes("/auth/staff-login");
       if (!isLoginUrl && typeof window !== "undefined") {
-        console.warn("Session expired or unauthorized. Clearing stored auth token.");
+        console.warn(
+          "Session expired or unauthorized. Clearing stored auth token.",
+        );
         localStorage.removeItem("billsaathi_token");
         localStorage.removeItem("billsaathi_user");
         // Optionally redirect if not already on login page
@@ -138,7 +142,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;

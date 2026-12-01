@@ -20,13 +20,22 @@ const app = express();
 // 1. SECURITY & PERFORMANCE MIDDLEWARES
 // ==========================================
 
-// Helmet sets secure HTTP response headers
-app.use(helmet());
+// Helmet sets secure HTTP response headers (allow cross-origin API reads from Vercel frontends)
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
 
 // Compression compresses API response bodies with gzip for ultra-fast transfers
 app.use(compression());
 
-// CORS configuration (Allows LandingPage 5173, UserPanel 5174, AdminPanel 5175, and any localhost port)
+// CORS configuration (Allows local dev, Vercel deployments, billsaathi domains, and CLIENT_URL env var)
+const envClientUrls = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((u) => u.trim())
+  .filter(Boolean);
+
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -34,28 +43,35 @@ const allowedOrigins = [
   "http://127.0.0.1:5173",
   "http://127.0.0.1:5174",
   "http://127.0.0.1:5175",
-  process.env.CLIENT_URL,
-].filter(Boolean);
+  "https://bill-saathi-onje.vercel.app",
+  "https://bill-saathi-2ixt.vercel.app",
+  ...envClientUrls,
+];
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (like curl, postman, server-to-server)
-      if (!origin) return callback(null, true);
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like curl, postman, server-to-server)
+    if (!origin) return callback(null, true);
 
-      const isAllowed =
-        allowedOrigins.includes(origin) ||
-        /^http:\/\/localhost:\d+$/.test(origin) ||
-        /^http:\/\/127\.0\.0\.1:\d+$/.test(origin);
+    const isAllowed =
+      allowedOrigins.includes(origin) ||
+      /^http:\/\/localhost:\d+$/.test(origin) ||
+      /^http:\/\/127\.0\.0\.1:\d+$/.test(origin) ||
+      /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(origin) ||
+      /^https:\/\/([a-zA-Z0-9-]+\.)?billsaathi\.(com|in)$/.test(origin);
 
-      if (isAllowed) {
-        return callback(null, true);
-      }
-      return callback(new Error(`CORS policy: Origin ${origin} not allowed`));
-    },
-    credentials: true,
-  })
-);
+    if (isAllowed) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS policy: Origin ${origin} not allowed`));
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "Accept"],
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 
 // Rate Limiter: Protects API against brute-force (generous limit for development & high-speed POS)
 const apiLimiter = rateLimit({
