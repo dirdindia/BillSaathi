@@ -6,6 +6,8 @@ import axios from "axios";
 const LOCAL_URL = "http://localhost:5000/api";
 const LIVE_URL = "https://billsaathi-7j3y.onrender.com/api";
 
+// const LIVE_URL = "https://billsaathi-7j3y.onrender.com/api";
+
 export const getBaseURL = () => {
   if (typeof window === "undefined") return LOCAL_URL;
 
