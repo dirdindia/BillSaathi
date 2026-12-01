@@ -5,7 +5,7 @@ import axios from "axios";
  */
 const LOCAL_URL = "http://localhost:5000/api";
 const LIVE_URL =
-  import.meta.env.VITE_LIVE_API_URL || "https://api.billsaathi.com/api";
+  import.meta.env.VITE_LIVE_API_URL || "https://billsaathi-7j3y.onrender.com/api";
 
 export const getBaseURL = () => {
   if (typeof window === "undefined") return LOCAL_URL;
